@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+node_modules/
+
+# Card data and images: rebuilt by `ygo sync`, never committed
+data/*
+!data/.gitkeep

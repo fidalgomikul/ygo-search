@@ -1,0 +1,136 @@
+{
+  "data": [
+    {
+      "id": 6983839,
+      "name": "Tornado Dragon",
+      "typeline": ["Wyrm", "Xyz", "Effect"],
+      "type": "XYZ Monster",
+      "humanReadableCardType": "Xyz Effect Monster",
+      "frameType": "xyz",
+      "desc": "2 Level 4 monsters\nOnce per turn (Quick Effect): You can detach 1 material from this card, then target 1 Spell/Trap on the field; destroy it.",
+      "race": "Wyrm",
+      "atk": 2100,
+      "def": 2000,
+      "level": 4,
+      "attribute": "WIND",
+      "ygoprodeck_url": "https://ygoprodeck.com/card/tornado-dragon-4520",
+      "card_sets": [
+        {"set_name": "Maximum Crisis", "set_code": "MACR-EN081", "set_rarity": "Secret Rare", "set_rarity_code": "(ScR)", "set_price": "4.32"},
+        {"set_name": "Duel Devastator", "set_code": "DUDE-EN019", "set_rarity": "Ultra Rare", "set_rarity_code": "(UR)", "set_price": "1.4"}
+      ],
+      "card_images": [
+        {"id": 6983839, "image_url": "https://images.ygoprodeck.com/images/cards/6983839.jpg", "image_url_small": "https://images.ygoprodeck.com/images/cards_small/6983839.jpg", "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/6983839.jpg"}
+      ],
+      "card_prices": [{"cardmarket_price": "0.42", "tcgplayer_price": "0.48", "ebay_price": "2.99", "amazon_price": "0.77", "coolstuffinc_price": "0.99"}],
+      "misc_info": [{"views": 120000, "viewsweek": 300, "upvotes": 10, "downvotes": 1, "formats": ["TCG", "OCG", "Master Duel"], "tcg_date": "2016-11-03", "ocg_date": "2016-07-09", "konami_id": 12749, "has_effect": 1}]
+    },
+    {
+      "id": 1861629,
+      "name": "Decode Talker",
+      "typeline": ["Cyberse", "Link", "Effect"],
+      "type": "Link Monster",
+      "humanReadableCardType": "Link Effect Monster",
+      "frameType": "link",
+      "desc": "2+ Effect Monsters\nGains 500 ATK for each monster it points to. When your opponent activates a card or effect that targets a card(s) you control (Quick Effect): You can Tribute 1 monster this card points to; negate the activation, and if you do, destroy that card.",
+      "race": "Cyberse",
+      "atk": 2300,
+      "attribute": "DARK",
+      "archetype": "Code Talker",
+      "linkval": 3,
+      "linkmarkers": ["Top", "Bottom-Left", "Bottom-Right"],
+      "card_sets": [
+        {"set_name": "Starter Deck: Codebreaker", "set_code": "YS18-EN043", "set_rarity": "Ultra Rare", "set_rarity_code": "(UR)", "set_price": "2.10"}
+      ],
+      "card_images": [
+        {"id": 1861629, "image_url": "https://images.ygoprodeck.com/images/cards/1861629.jpg", "image_url_small": "https://images.ygoprodeck.com/images/cards_small/1861629.jpg", "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/1861629.jpg"},
+        {"id": 1861630, "image_url": "https://images.ygoprodeck.com/images/cards/1861630.jpg", "image_url_small": "https://images.ygoprodeck.com/images/cards_small/1861630.jpg", "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/1861630.jpg"}
+      ],
+      "card_prices": [{"cardmarket_price": "0.20", "tcgplayer_price": "0.30", "ebay_price": "1.99", "amazon_price": "0.90", "coolstuffinc_price": "0.49"}],
+      "misc_info": [{"views": 90000, "viewsweek": 250, "upvotes": 8, "downvotes": 0, "formats": ["TCG", "OCG", "Master Duel"], "tcg_date": "2017-02-09", "ocg_date": "2017-03-25", "konami_id": 12950, "has_effect": 1}]
+    },
+    {
+      "id": 16178681,
+      "name": "Odd-Eyes Pendulum Dragon",
+      "typeline": ["Dragon", "Pendulum", "Effect"],
+      "type": "Pendulum Effect Monster",
+      "humanReadableCardType": "Pendulum Effect Monster",
+      "frameType": "effect_pendulum",
+      "desc": "[ Pendulum Effect ]\nYou can reduce the battle damage you take from an attack involving a Pendulum Monster you control to 0. During your End Phase: You can destroy this card, and if you do, add 1 Pendulum Monster with 1500 or less ATK from your Deck to your hand. You can only use each Pendulum Effect of this card once per turn.\n----------------------------------------\n[ Monster Effect ]\nIf this card battles an opponent's monster, any battle damage this card inflicts to your opponent is doubled.",
+      "race": "Dragon",
+      "atk": 2500,
+      "def": 2000,
+      "level": 7,
+      "attribute": "DARK",
+      "archetype": "Odd-Eyes",
+      "scale": 4,
+      "card_sets": [
+        {"set_name": "Starter Deck: Yuya", "set_code": "YS15-ENY02", "set_rarity": "Common", "set_rarity_code": "(C)", "set_price": "0.50"}
+      ],
+      "card_images": [
+        {"id": 16178681, "image_url": "https://images.ygoprodeck.com/images/cards/16178681.jpg", "image_url_small": "https://images.ygoprodeck.com/images/cards_small/16178681.jpg", "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/16178681.jpg"}
+      ],
+      "card_prices": [{"cardmarket_price": "0.10", "tcgplayer_price": "0.15", "ebay_price": "0.99", "amazon_price": "0.50", "coolstuffinc_price": "0.25"}],
+      "misc_info": [{"views": 150000, "viewsweek": 400, "upvotes": 20, "downvotes": 2, "formats": ["TCG", "OCG", "Master Duel", "Duel Links"], "tcg_date": "2014-08-14", "ocg_date": "2014-03-22", "konami_id": 11250, "has_effect": 1}]
+    },
+    {
+      "id": 55144522,
+      "name": "Pot of Greed",
+      "typeline": [],
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Draw 2 cards.",
+      "race": "Normal",
+      "banlist_info": {"ban_tcg": "Banned", "ban_ocg": "Banned", "ban_goat": "Limited"},
+      "card_sets": [
+        {"set_name": "Legend of Blue Eyes White Dragon", "set_code": "LOB-119", "set_rarity": "Rare", "set_rarity_code": "(R)", "set_price": "5.00"},
+        {"set_name": "Legend of Blue Eyes White Dragon", "set_code": "LOB-119", "set_rarity": "Rare", "set_rarity_code": "(R)", "set_price": "6.00"}
+      ],
+      "card_images": [
+        {"id": 55144522, "image_url": "https://images.ygoprodeck.com/images/cards/55144522.jpg", "image_url_small": "https://images.ygoprodeck.com/images/cards_small/55144522.jpg", "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/55144522.jpg"}
+      ],
+      "card_prices": [{"cardmarket_price": "0.30", "tcgplayer_price": "0.40", "ebay_price": "1.50", "amazon_price": "0.80", "coolstuffinc_price": "0.39"}],
+      "misc_info": [{"views": 300000, "viewsweek": 500, "upvotes": 30, "downvotes": 5, "formats": ["GOAT", "OCG GOAT", "TCG", "OCG"], "tcg_date": "2002-03-08", "ocg_date": "1999-05-27", "konami_id": 4844, "has_effect": 1}]
+    },
+    {
+      "id": 44095762,
+      "name": "Mirror Force",
+      "typeline": [],
+      "type": "Trap Card",
+      "humanReadableCardType": "Normal Trap",
+      "frameType": "trap",
+      "desc": "When an opponent's monster declares an attack: Destroy all your opponent's Attack Position monsters.",
+      "race": "Normal",
+      "card_sets": [
+        {"set_name": "Metal Raiders", "set_code": "MRD-138", "set_rarity": "Ultra Rare", "set_rarity_code": "(UR)", "set_price": "20.00"}
+      ],
+      "card_images": [
+        {"id": 44095762, "image_url": "https://images.ygoprodeck.com/images/cards/44095762.jpg", "image_url_small": "https://images.ygoprodeck.com/images/cards_small/44095762.jpg", "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/44095762.jpg"}
+      ],
+      "card_prices": [{"cardmarket_price": "0.50", "tcgplayer_price": "0.60", "ebay_price": "2.00", "amazon_price": "1.00", "coolstuffinc_price": "0.79"}],
+      "misc_info": [{"views": 200000, "viewsweek": 350, "upvotes": 15, "downvotes": 3, "formats": ["GOAT", "TCG", "OCG", "Master Duel"], "tcg_date": "2002-06-26", "ocg_date": "1999-07-08", "konami_id": 4891, "has_effect": 1}]
+    },
+    {
+      "id": 23771716,
+      "name": "7 Colored Fish",
+      "typeline": ["Fish", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A rare rainbow fish that has never been caught by mortal man.",
+      "race": "Fish",
+      "atk": 1800,
+      "def": 800,
+      "level": 4,
+      "attribute": "WATER",
+      "card_sets": [
+        {"set_name": "Metal Raiders", "set_code": "MRD-098", "set_rarity": "Common", "set_rarity_code": "(C)", "set_price": "1.06"}
+      ],
+      "card_images": [
+        {"id": 23771716, "image_url": "https://images.ygoprodeck.com/images/cards/23771716.jpg", "image_url_small": "https://images.ygoprodeck.com/images/cards_small/23771716.jpg", "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/23771716.jpg"}
+      ],
+      "card_prices": [{"cardmarket_price": "0.07", "tcgplayer_price": "0.23", "ebay_price": "1.75", "amazon_price": "0.25", "coolstuffinc_price": "0.25"}],
+      "misc_info": [{"views": 50000, "viewsweek": 40, "upvotes": 2, "downvotes": 0, "formats": ["GOAT", "OCG GOAT", "TCG", "OCG", "Duel Links"], "tcg_date": "2002-06-26", "ocg_date": "1999-07-08", "konami_id": 4769, "has_effect": 0}]
+    }
+  ]
+}
