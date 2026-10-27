@@ -1,6 +1,7 @@
 import copy
 from datetime import date
 
+from ygosearch.ingest import transform as transform_module
 from ygosearch.ingest.transform import content_hash, split_pendulum, transform
 
 
@@ -86,3 +87,28 @@ def test_missing_optional_fields():
     rows = transform({"id": "123", "name": "Token", "frameType": "token", "type": "Token"})
     assert rows.card["id"] == 123 and rows.card["description"] == ""
     assert rows.images == [] and rows.formats == [] and rows.card["tcg_date"] is None
+
+
+def test_hash_changes_with_transform_version(sample_cards, monkeypatch):
+    card = by_name(sample_cards, "Mirror Force")
+    before = content_hash(card)
+    monkeypatch.setattr(
+        transform_module, "TRANSFORM_VERSION", transform_module.TRANSFORM_VERSION + 1
+    )
+    assert content_hash(card) != before
+
+
+def test_empty_strings_become_null():
+    # Seen in the real dump for unfinished entries (e.g. "Ilios the Black Sun Dragon").
+    rows = transform(
+        {
+            "id": 1,
+            "name": "X",
+            "frameType": "effect",
+            "race": "",
+            "typeline": [""],
+            "archetype": " ",
+        }
+    )
+    c = rows.card
+    assert c["race"] is None and c["typeline"] is None and c["archetype"] is None

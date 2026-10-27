@@ -14,6 +14,10 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
+# Bump whenever transform() output changes: it is part of the content hash, so the next
+# `ygo load` rewrites every card instead of skipping them as unchanged.
+TRANSFORM_VERSION = 2
+
 # Fields that change daily without the card itself changing; excluded from the hash.
 _VOLATILE_MISC = {"views", "viewsweek", "upvotes", "downvotes"}
 
@@ -35,7 +39,7 @@ class CardRows:
 
 
 def content_hash(raw: dict[str, Any]) -> str:
-    """Hash of the card minus prices and popularity counters."""
+    """Hash of the card minus prices and popularity counters, plus the transform version."""
     c = copy.deepcopy(raw)
     c.pop("card_prices", None)
     for s in c.get("card_sets") or []:
@@ -43,7 +47,9 @@ def content_hash(raw: dict[str, Any]) -> str:
     for m in c.get("misc_info") or []:
         for k in _VOLATILE_MISC:
             m.pop(k, None)
-    blob = json.dumps(c, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    blob = f"v{TRANSFORM_VERSION}:" + json.dumps(
+        c, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
@@ -71,23 +77,24 @@ def transform(raw: dict[str, Any]) -> CardRows:
         "id": int(raw["id"]),
         "name": raw["name"],
         "type": raw.get("type") or "",
-        "human_type": raw.get("humanReadableCardType"),
+        "human_type": _text(raw.get("humanReadableCardType")),
         "frame_type": raw.get("frameType") or "",
-        "typeline": raw.get("typeline"),
+        # Unfinished entries come through as race "" and typeline [""]; store NULL instead.
+        "typeline": [t for t in raw.get("typeline") or [] if t] or None,
         "description": raw.get("desc") or "",
         "monster_text": monster_text,
         "pendulum_text": pendulum_text,
-        "race": raw.get("race"),
-        "attribute": raw.get("attribute"),
+        "race": _text(raw.get("race")),
+        "attribute": _text(raw.get("attribute")),
         "atk": _int(raw.get("atk")),
         "def": _int(raw.get("def")),
         "level": _int(raw.get("level")),
         "scale": _int(raw.get("scale")),
         "linkval": _int(raw.get("linkval")),
-        "archetype": raw.get("archetype"),
+        "archetype": _text(raw.get("archetype")),
         "konami_id": _int(misc.get("konami_id")),
-        "beta_name": misc.get("beta_name"),
-        "treated_as": misc.get("treated_as"),
+        "beta_name": _text(misc.get("beta_name")),
+        "treated_as": _text(misc.get("treated_as")),
         "tcg_date": _date(misc.get("tcg_date")),
         "ocg_date": _date(misc.get("ocg_date")),
         "has_effect": _bool(misc.get("has_effect")),
@@ -137,6 +144,10 @@ def _clean(text: str | None) -> str | None:
         return None
     text = text.strip()
     return text or None
+
+
+def _text(v: Any) -> str | None:
+    return _clean(str(v)) if v is not None else None
 
 
 def _int(v: Any) -> int | None:
