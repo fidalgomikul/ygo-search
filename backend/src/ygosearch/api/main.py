@@ -1,8 +1,8 @@
-"""HTTP API. Phase 0/1: health and data status. Search endpoints arrive in Phase 4–5."""
+"""HTTP API. Phase 0/1: health and data status. Search endpoints arrive in Phase 4-5."""
 
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
@@ -14,7 +14,7 @@ from ygosearch.config import get_settings
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     pool = ConnectionPool(
         get_settings().database_url,
         min_size=1,
