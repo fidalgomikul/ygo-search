@@ -1,16 +1,17 @@
-"""HTTP API. Phase 0/1: health and data status. Search endpoints arrive in Phase 4-5."""
+"""HTTP API: health, single cards, and structured search (Phase 2). Semantic search: Phase 4-5."""
 
 from __future__ import annotations
 
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
 from ygosearch import __version__
 from ygosearch.config import get_settings
+from ygosearch.search.filters import CardFilters, card_summaries, filter_cards
 
 
 @asynccontextmanager
@@ -90,3 +91,17 @@ def get_card(card_id: int, request: Request) -> dict:
             (card_id,),
         ).fetchall()
     return card
+
+
+@app.post("/search")
+def search(
+    filters: CardFilters,
+    request: Request,
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+) -> dict:
+    """Structured search: exact filters plus full-text on name and text (the Phase 2 baseline)."""
+    with request.app.state.pool.connection() as conn:
+        ids = filter_cards(conn, filters)
+        cards = card_summaries(conn, ids[offset : offset + limit])
+    return {"total": len(ids), "cards": cards}

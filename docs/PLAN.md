@@ -40,7 +40,7 @@ Full `cardinfo.php?misc=yes` dump in one request → gzip snapshot in `data/raw/
 (content hash ignores prices/views) → images downloaded once (never hotlinked) → daily-safe sync that
 checks `checkDBVer.php` first. Rate limit: 20 req/s max (1-hour block), we use 5/s.
 
-### Phase 2 — Data model and structured search (next)
+### Phase 2 — Data model and structured search ✅ (search done 29 Oct 2026; eval set next)
 Typed columns for every exact filter (frame type, attribute, race, level/rank, link rating, ATK/DEF,
 scale, archetype, ban status, formats). Postgres full-text search (`tsvector`) on name + text as the
 baseline to beat. One internal function: `filter_cards(filters) -> card_ids`.

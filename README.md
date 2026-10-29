@@ -11,7 +11,8 @@ This is a non-commercial fan project, not affiliated with or endorsed by Konami.
 backend/            Python 3.12 package `ygosearch`
   src/ygosearch/
     ingest/         Phase 1: API client, snapshots, loader, images, sync
-    api/            FastAPI app (health + card lookup for now)
+    search/         Phase 2: CardFilters -> SQL on the search_cards view
+    api/            FastAPI app (health, card lookup, POST /search)
     migrations/     Plain SQL, applied in order by `ygo migrate`
   tests/            pytest; DB tests need TEST_DATABASE_URL
 web/                Phase 7 (later)
@@ -31,7 +32,7 @@ cp .env.example .env
 docker compose up -d --build        # Postgres + pgvector, and the API on :8000
 curl localhost:8000/health          # {"status":"ok", "cards":0, ...}
 
-docker compose run --rm sync        # fetch all cards once (~1 minute)
+docker compose run --rm sync        # fetch all cards once (~10 seconds, 25 MB)
 docker compose run --rm sync sync --images   # same, plus small card images (slow, resumable)
 curl localhost:8000/health          # cards: ~14k, db_version set
 curl localhost:8000/cards/6983839   # Tornado Dragon

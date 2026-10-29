@@ -36,3 +36,25 @@ def test_health_reports_db_down(monkeypatch):
     with make_app_client(monkeypatch, "postgresql://nobody@127.0.0.1:1/none") as client:
         assert client.get("/health").status_code == 503
     get_settings.cache_clear()
+
+
+def test_search(db, sample_cards, monkeypatch):
+    load_cards(db, sample_cards)
+    db.commit()
+    url = os.environ["TEST_DATABASE_URL"]
+    with make_app_client(monkeypatch, url) as client:
+        r = client.post("/search", json={"attributes": ["DARK"], "kinds": ["monster"]})
+        assert r.status_code == 200
+        body = r.json()
+        assert body["total"] == 2
+        assert [c["name"] for c in body["cards"]] == ["Decode Talker", "Odd-Eyes Pendulum Dragon"]
+        assert body["cards"][0]["link_rating"] == 3 and body["cards"][0]["kind"] == "monster"
+
+        paged = client.post("/search?limit=1&offset=1", json={"attributes": ["DARK"]}).json()
+        assert paged["total"] == 2 and [c["name"] for c in paged["cards"]] == [
+            "Odd-Eyes Pendulum Dragon"
+        ]
+
+        bad = client.post("/search", json={"atk_min": 3000, "atk_max": 100})
+        assert bad.status_code == 422
+    get_settings.cache_clear()

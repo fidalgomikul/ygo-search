@@ -13,7 +13,11 @@ Full plan, phases and decisions: @docs/PLAN.md
   `pendulum_text` is NULL; unfinished OCG-only entries have NULL race/ATK/level; descriptions use
   `\r\n`; 509 cards have no TCG date. Handle these in Phase 2 filters and Phase 3 clause splitting.
 - Images: path verified with `ygo images --limit 20`; full download (~14.8k small, ~50 min) not run.
-- Next: Phase 2 (structured filters + full-text baseline) and start the eval query set.
+- Phase 2 search done: migration 002 (`search_cards` view, full-text column, `pool_exclusions`),
+  `search/filters.py` (`CardFilters`, `filter_cards`), `POST /search`. Pool = 14,406 cards.
+  "LIGHT Dragon, Level 8, ATK 3000+" returns the expected 19. Full-text baseline is weak as
+  expected ("search a spell from the deck" → 0 results: card text says "add … to your hand").
+- Next: start the eval query set (Phase 6 format), then Phase 3.
 
 ## Key decisions (don't revisit without the user)
 - Data source: YGOPRODeck API v7. Download the full dump, store locally, re-sync only when
@@ -40,10 +44,12 @@ backend/src/ygosearch/
   migrations/      plain SQL; append new files, never edit applied ones
   ingest/          client.py (rate-limited API + image client), snapshots.py, transform.py,
                    load.py (idempotent upsert, hash-based), images.py, sync.py
-  api/main.py      FastAPI: /health, /cards/{id}
+  search/          filters.py: CardFilters (shared filter vocabulary) -> SQL on search_cards
+  api/main.py      FastAPI: /health, /cards/{id}, POST /search
   cli.py           `ygo` command: migrate, sync, load, images, status
-backend/tests/     pytest; fixtures/cardinfo_sample.json (6 cards covering xyz, link, pendulum,
-                   banned spell, trap, normal monster)
+backend/tests/     pytest; fixtures/cardinfo_sample.json = 6 real cards copied from snapshot v147.60
+                   (Tornado Dragon, Decode Talker, Odd-Eyes Pendulum Dragon, Pot of Greed,
+                   Mirror Force, 7 Colored Fish): xyz, link, pendulum, forbidden spell, trap, normal
 docs/PLAN.md       the plan
 web/, eval/        later phases
 data/              snapshots + images, git-ignored
@@ -60,8 +66,15 @@ uv run ruff check .; uv run ruff format --check .
 `TEST_DATABASE_URL` must be a throwaway DB (tests wipe its public schema); without it DB tests skip.
 
 ## Conventions
+- **Real API data is the source of truth.** Never write card values, field names, enum values, ids
+  or dates from memory: check the snapshot (`data/raw/`) or the dev DB (`cards.raw`) first. Test
+  fixtures are copied from a snapshot, not hand-typed; synthetic test cards are real cards with only
+  the fields under test changed.
 - Python 3.12, ruff (line length 100), type hints, small modules with a docstring saying why.
 - Schema changes = a new migration file. Loader must stay idempotent and run in one transaction.
+- Derived values (kind, rank vs level, release status, pool) live in the `search_cards` view, not
+  stored columns: they can't go stale (release status depends on today's date). Store only what
+  needs an index.
 - Changing `transform()` output = bump `TRANSFORM_VERSION` (it's in the content hash), then
   `ygo load` rewrites every card; otherwise unchanged cards are skipped and keep the old values.
 - Every new behavior gets a test; DB behavior is tested against real Postgres, HTTP with
