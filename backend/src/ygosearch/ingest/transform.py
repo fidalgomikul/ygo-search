@@ -1,7 +1,7 @@
 """Turn one raw YGOPRODeck card object into typed rows for our tables.
 
-The API omits empty fields entirely (a Link monster has no "def" or "level"),
-so every field is read defensively.
+The API leaves out fields that don't apply (a Spell has no "atk") and sends others as null or 0
+(a Link monster has "def": null and "level": 0), so every field is read defensively.
 """
 
 from __future__ import annotations
@@ -9,7 +9,6 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-import re
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
@@ -20,10 +19,6 @@ TRANSFORM_VERSION = 2
 
 # Fields that change daily without the card itself changing; excluded from the hash.
 _VOLATILE_MISC = {"views", "viewsweek", "upvotes", "downvotes"}
-
-_PEND_HEADER = re.compile(r"\[\s*Pendulum Effect\s*\]", re.I)
-_MONSTER_HEADER = re.compile(r"\[\s*(Monster Effect|Flavor Text)\s*\]", re.I)
-_DIVIDER = re.compile(r"\n-{5,}\n")
 
 BAN_REGIONS = {"ban_tcg": "tcg", "ban_ocg": "ocg", "ban_goat": "goat"}
 
@@ -54,20 +49,16 @@ def content_hash(raw: dict[str, Any]) -> str:
 
 
 def split_pendulum(raw: dict[str, Any]) -> tuple[str | None, str | None]:
-    """Return (monster_text, pendulum_text) for Pendulum monsters, else (None, None)."""
+    """Return (monster_text, pendulum_text) for Pendulum monsters, else (None, None).
+
+    The API sends both parts as "monster_desc" and "pend_desc". A few early Pendulums
+    (e.g. "Dragong") have no Pendulum Effect and no such fields: all their text is the monster's.
+    """
     if "pendulum" not in (raw.get("frameType") or ""):
         return None, None
-    if raw.get("pend_desc") is not None or raw.get("monster_desc") is not None:
+    if "pend_desc" in raw or "monster_desc" in raw:
         return _clean(raw.get("monster_desc")), _clean(raw.get("pend_desc"))
-    desc = raw.get("desc") or ""
-    pend_m, mon_m = _PEND_HEADER.search(desc), _MONSTER_HEADER.search(desc)
-    if not pend_m or not mon_m:
-        return _clean(desc), None
-    if pend_m.start() < mon_m.start():
-        pend_part, mon_part = desc[pend_m.end() : mon_m.start()], desc[mon_m.end() :]
-    else:
-        mon_part, pend_part = desc[mon_m.end() : pend_m.start()], desc[pend_m.end() :]
-    return _clean(_DIVIDER.sub("\n", mon_part)), _clean(_DIVIDER.sub("\n", pend_part))
+    return _clean(raw.get("desc")), None
 
 
 def transform(raw: dict[str, Any]) -> CardRows:

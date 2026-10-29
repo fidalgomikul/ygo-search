@@ -25,9 +25,9 @@ def test_load_then_reload_is_noop(db, sample_cards):
     s1 = load_cards(db, sample_cards)
     assert (s1.inserted, s1.updated, s1.deleted) == (6, 0, 0)
     assert count(db, "cards") == 6
-    assert count(db, "card_images") == 7  # Decode Talker has an alt art
+    assert count(db, "card_images") == 9  # alt arts: Decode Talker 2, Odd-Eyes 3
     assert count(db, "card_link_markers") == 3
-    assert count(db, "card_banlist") == 3
+    assert count(db, "card_banlist") == 4  # Pot of Greed in 3 lists, Mirror Force in GOAT
 
     s2 = load_cards(db, sample_cards)
     assert (s2.inserted, s2.updated, s2.unchanged) == (0, 0, 6)
@@ -52,7 +52,7 @@ def test_errata_updates_card_and_children(db, sample_cards):
     row = db.execute("SELECT description FROM cards WHERE id = 1861629").fetchone()
     assert row["description"].endswith("Errata.")
     assert count(db, "card_link_markers") == 1
-    assert count(db, "card_images") == 6
+    assert count(db, "card_images") == 8
 
 
 def test_removed_card_is_deleted(db, sample_cards):
@@ -96,7 +96,7 @@ def test_images_download_once(db, sample_cards, fake_api, settings):
         s1 = download_images(db, dl, settings.images_dir, settings.data_dir, size="small", limit=3)
         assert s1.downloaded == 3
         s2 = download_images(db, dl, settings.images_dir, settings.data_dir, size="small")
-        assert s2.downloaded == 4
+        assert s2.downloaded == 6
         s3 = download_images(db, dl, settings.images_dir, settings.data_dir, size="small")
         assert s3.downloaded == 0
     paths = [r["local_small"] for r in db.execute("SELECT local_small FROM card_images")]
