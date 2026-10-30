@@ -17,7 +17,10 @@ Full plan, phases and decisions: @docs/PLAN.md
   `search/filters.py` (`CardFilters`, `filter_cards`), `POST /search`. Pool = 14,406 cards.
   "LIGHT Dragon, Level 8, ATK 3000+" returns the expected 19. Full-text baseline is weak as
   expected ("search a spell from the deck" → 0 results: card text says "add … to your hand").
-- Next: start the eval query set (Phase 6 format), then Phase 3.
+- Eval started (30 Oct 2026): `eval/queries.yaml` (7 queries), scored by `ygo eval`. Phase 2
+  baseline saved in `eval/results/phase2/`: full-text Recall@10 0.09, nDCG@10 0.12.
+  Known filter gaps from the eval: `atk_equals_def`, `link_arrows`.
+- Next: Phase 3 (clause splitting, tag taxonomy, LLM tagging); more eval queries over time.
 
 ## Key decisions (don't revisit without the user)
 - Data source: YGOPRODeck API v7. Download the full dump, store locally, re-sync only when
@@ -45,6 +48,7 @@ backend/src/ygosearch/
   ingest/          client.py (rate-limited API + image client), snapshots.py, transform.py,
                    load.py (idempotent upsert, hash-based), images.py, sync.py
   search/          filters.py: CardFilters (shared filter vocabulary) -> SQL on search_cards
+  evaluation.py    eval scoring: grades from queries.yaml, Recall@k, nDCG@k, searchers
   api/main.py      FastAPI: /health, /cards/{id}, POST /search
   cli.py           `ygo` command: migrate, sync, load, images, status
 backend/tests/     pytest; fixtures/cardinfo_sample.json = 6 real cards copied from snapshot v147.60
@@ -62,6 +66,7 @@ docker compose run --rm sync          # ygo sync; extra args replace the command
 cd backend; uv sync; uv run ygo status
 $env:TEST_DATABASE_URL = "postgresql://ygo:ygo@localhost:5432/ygo_test"; uv run pytest
 uv run ruff check .; uv run ruff format --check .
+uv run ygo eval                       # score all searchers; --save ..\eval\results\<name> to keep
 ```
 `TEST_DATABASE_URL` must be a throwaway DB (tests wipe its public schema); without it DB tests skip.
 

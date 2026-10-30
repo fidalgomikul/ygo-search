@@ -1,8 +1,10 @@
-"""Command line: `ygo migrate`, `ygo sync`, `ygo images`, `ygo load`, `ygo status`."""
+"""Command line: `ygo migrate`, `ygo sync`, `ygo images`, `ygo load`, `ygo status`, `ygo eval`."""
 
 from __future__ import annotations
 
+import json
 import logging
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
 
@@ -10,6 +12,16 @@ import typer
 
 from ygosearch.config import get_settings
 from ygosearch.db import connect
+from ygosearch.evaluation import (
+    SEARCHERS,
+    as_dict,
+    check,
+    evaluate,
+    find_queries_file,
+    load_raw,
+    resolve,
+    summarize,
+)
 from ygosearch.ingest.client import ImageDownloader, YgoApiError, YgoProDeckClient
 from ygosearch.ingest.images import SIZES, download_images
 from ygosearch.ingest.load import TruncatedDumpError
@@ -108,6 +120,66 @@ def status() -> None:
         f"{counts['cards']} cards, {counts['images']} artworks, "
         f"{counts['small_local']} small images on disk"
     )
+
+
+@app.command(name="eval")
+def eval_cmd(
+    file: Annotated[Path | None, typer.Option(help="Default: eval/queries.yaml")] = None,
+    searcher: Annotated[
+        list[str] | None,
+        typer.Option("--searcher", "-s", help=f"One of {', '.join(SEARCHERS)}; default: all"),
+    ] = None,
+    k: Annotated[int, typer.Option(help="Score the top k results")] = 10,
+    save: Annotated[Path | None, typer.Option(help="Write <searcher>.json results here")] = None,
+) -> None:
+    """Score search quality on the eval set: Recall@k and nDCG@k per query and category."""
+    searcher = searcher or list(SEARCHERS)
+    unknown = [s for s in searcher if s not in SEARCHERS]
+    if unknown:
+        raise typer.BadParameter(f"unknown searcher(s) {unknown}; choose from {list(SEARCHERS)}")
+    path = file or find_queries_file()
+    raw = load_raw(path)
+    with connect() as conn:
+        problems = check(conn, raw)
+        if problems:
+            for p in problems:
+                typer.secho(p, fg="red", err=True)
+            raise typer.Exit(1)
+        queries = resolve(conn, raw)
+        state = current_state(conn)
+        for name in searcher:
+            results = evaluate(conn, queries, SEARCHERS[name], k)
+            summary = summarize(results)
+            _print_eval(name, k, results, summary)
+            if save:
+                save.mkdir(parents=True, exist_ok=True)
+                out = {
+                    "searcher": name,
+                    "k": k,
+                    "db_version": state["db_version"] if state else None,
+                    "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
+                    "summary": summary,
+                    "queries": as_dict(results),
+                }
+                (save / f"{name}.json").write_text(json.dumps(out, indent=2) + "\n")
+
+
+def _print_eval(name: str, k: int, results, summary: dict) -> None:
+    def f(v: float | None) -> str:
+        return f"{v:6.2f}" if v is not None else "     -"
+
+    typer.echo(f"\n== {name} (top {k}) ==")
+    typer.echo(f"{'query':<34} {'category':<8} {'recall':>6} {'nDCG':>6} {'found':>6} {'ms':>6}")
+    for r in results:
+        typer.echo(
+            f"{r.id:<34} {r.category:<8} {f(r.recall)} {f(r.ndcg)} {r.returned:>6} {r.ms:>6.0f}"
+        )
+    typer.echo(f"{'':-<72}")
+    for group, s in summary.items():
+        typer.echo(
+            f"{group:<34} {s['queries']:>3} q    {f(s['recall'])} {f(s['ndcg'])} {'':>6} "
+            f"{s['ms'] or 0:>6.0f}"
+        )
 
 
 def _images(conn, size: str, limit: int | None) -> None:

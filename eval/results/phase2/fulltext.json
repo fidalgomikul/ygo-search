@@ -1,0 +1,90 @@
+{
+  "searcher": "fulltext",
+  "k": 10,
+  "db_version": "147.60",
+  "run_at": "2026-10-30T16:56:37+00:00",
+  "summary": {
+    "all": {
+      "queries": 7,
+      "recall": 0.086,
+      "ndcg": 0.122,
+      "ms": 4.5
+    },
+    "exact": {
+      "queries": 5,
+      "recall": 0.1,
+      "ndcg": 0.122,
+      "ms": 1.68
+    },
+    "mixed": {
+      "queries": 1,
+      "recall": 0.0,
+      "ndcg": 0.0,
+      "ms": 1.1
+    },
+    "effect": {
+      "queries": 1,
+      "recall": 0.1,
+      "ndcg": 0.243,
+      "ms": 22.0
+    }
+  },
+  "queries": [
+    {
+      "id": "machines-atk-equals-def",
+      "category": "exact",
+      "recall": 0.5,
+      "ndcg": 0.6086182388744238,
+      "returned": 18,
+      "ms": 3.2
+    },
+    {
+      "id": "extra-deck-soft-opt-negate",
+      "category": "mixed",
+      "recall": 0.0,
+      "ndcg": 0.0,
+      "returned": 0,
+      "ms": 1.1
+    },
+    {
+      "id": "self-summon-from-hand",
+      "category": "effect",
+      "recall": 0.1,
+      "ndcg": 0.24300229178743257,
+      "returned": 3802,
+      "ms": 22.0
+    },
+    {
+      "id": "link2-arrows-bottom-left-right",
+      "category": "exact",
+      "recall": 0.0,
+      "ndcg": 0.0,
+      "returned": 0,
+      "ms": 1.3
+    },
+    {
+      "id": "level1-tuners",
+      "category": "exact",
+      "recall": 0.0,
+      "ndcg": 0.0,
+      "returned": 198,
+      "ms": 2.0
+    },
+    {
+      "id": "tcg-forbidden-spells",
+      "category": "exact",
+      "recall": 0.0,
+      "ndcg": 0.0,
+      "returned": 0,
+      "ms": 1.2
+    },
+    {
+      "id": "rank4-xyz-atk-2500-plus",
+      "category": "exact",
+      "recall": 0.0,
+      "ndcg": 0.0,
+      "returned": 0,
+      "ms": 0.7
+    }
+  ]
+}

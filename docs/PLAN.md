@@ -106,10 +106,14 @@ LLM at two points only; plain code in between; every answer comes from the DB.
    (same pattern as the Northwind MCP project) — not before the pipeline works.
 Target: < ~5 s per query, ~2 LLM calls.
 
-### Phase 6 — Evaluation (start during Phase 2)
+### Phase 6 — Evaluation (started 30 Oct 2026: 7 queries, scorer, Phase 2 baseline)
 50–100 queries with expected cards: exact, effect-only, mixed, vague ("good hand traps"), tricky
 wording ("bounce" vs "return to hand" vs "add to hand"). Metrics: Recall@10, nDCG@10, tag precision,
-median latency, cost/query. `eval/run.py` in CI on any prompt/tag/ranking change.
+median latency, cost/query. `ygo eval` (backend `evaluation.py`, not a separate eval/run.py, so it
+shares the search code and tests) in CI on any prompt/tag/ranking change.
+Phase 2 baseline (v147.60, `eval/results/phase2/`): full-text Recall@10 0.09, nDCG@10 0.12. The
+target for Phase 4. (An "any word" variant was tried and dropped: card text shares so much
+vocabulary that OR-ing words matches nearly every card.)
 
 ### Phase 7 — Web UI
 Single search page first: card grid (image, name, key stats, why it matched), parsed filters as
