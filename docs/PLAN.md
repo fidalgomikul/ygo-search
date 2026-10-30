@@ -59,7 +59,20 @@ Done when "LIGHT Dragon, Level 8, ATK 3000+" returns the right cards. Start the 
    `banish`, `bounce`, `search_deck`, `send_to_gy`, `special_summon`, `draw`, `mill`), zone
    (`from_deck`, `from_gy`, `from_hand`, `from_banished`, `opponent_field`), speed/limits
    (`quick_effect`, `trigger`, `ignition`, `continuous`, `hard_once_per_turn`, `soft_once_per_turn`),
-   cost (`discard_cost`, `tribute_cost`, `banish_cost`, `lp_cost`).
+   cost (`discard_cost`, `tribute_cost`, `banish_cost`, `lp_cost`), drawbacks
+   (`self_destruct_condition`, `summon_lock_this_turn`, `cannot_attack`, `material_restriction`,
+   `banished_when_leaves`, `archetype_dependent`). Drawbacks often sit outside the effect being
+   searched: Burning Abyss monsters summon themselves easily but "If you control a monster that is
+   not a "Burning Abyss" monster, destroy this card" (decided 30 Oct 2026).
+   Limit tags describe the **effective** limit, not only the printed clause (decided 29 Oct 2026):
+   Cosmic Blazar Dragon has no "once per turn" text, but its cost banishes it until the End Phase,
+   so it can negate once per turn. Keep the printed form available too (e.g. a separate tag).
+   Likewise "summons itself" covers both activated effects and inherent summons (Cyber Dragon's
+   "you can Special Summon this card (from your hand)"), which players count as the same thing;
+   a second tag keeps the two apart.
+   Negation needs separate tags by what is negated: activation, effect, Summon, attack (decided
+   30 Oct 2026). Players' plain "negate" means activation or effect; Summon negation is a weaker
+   match; attack negation only when the query says so. The Phase 5 parser follows the same rule.
 3. LLM tagging per clause → strict JSON (tags from the list only + one-line summary), schema-validated.
 4. Hand-review 200 random cards; iterate until tag precision > ~90%.
 
@@ -78,6 +91,14 @@ LLM at two points only; plain code in between; every answer comes from the DB.
    pure semantic) and tell the user what was relaxed.
 4. **Rerank, then explain:** cross-encoder (e.g. bge-reranker) on top ~30; LLM reads top ~10, drops
    false positives, writes "why it matched". Stream results first, explanations after.
+   Among equally relevant cards, prefer the least restrictive: fewer conditions, cheaper costs,
+   softer limits, no drawbacks elsewhere on the card (self-destruction, rest-of-turn locks) (e.g. an unconditional soft-OPT negate before one that needs a discard and an
+   archetype). Phase 3 tags supply the raw signals; the eval's graded `must`/`ok` measures it.
+   Restrictiveness depends on context: an archetype requirement (Amazement Abomination Arlekino:
+   "If you control an "Amazement" monster: You can Special Summon this card from your hand") counts
+   against a card in a generic query, but not when the query names that archetype or, later, the
+   user is editing a deck of it; then matching cards can rank higher. Deck context becomes part of
+   the parsed state (deck builder, see "Later").
 5. **Refine by editing state:** the parsed object is the conversation state; follow-ups return a
    modified object; UI filter chips show/edit the same object.
 6. **Agent loop only as escape hatch:** `needs_agent` queries get a tool loop (`search_cards`,

@@ -1,0 +1,164 @@
+# Eval set: natural-language queries with the cards a good search must return.
+# Format and rules: eval/README.md. Every id was looked up in the DB (snapshot v147.60).
+#
+#   must:          id -> name. Correct answers; recall is measured on these.
+#   ok:            id -> name. Acceptable, never required, not counted as wrong.
+#   expected_sql:  for precise queries, the full answer as a condition on the search_cards view
+#                  (every in-pool card matching it is a "must"). Stays right as new cards release.
+#   spot_check:    cards the author knew; each must satisfy expected_sql.
+#   ok_sql:        for effect queries with a huge answer: every in-pool card matching it counts as
+#                  "ok" (acceptable, not wrong); "must" holds the best answers.
+#   Any other card in the results counts as wrong.
+
+- id: machines-atk-equals-def
+  category: exact
+  query: machines with same atk and def
+  expected_sql: "monster_type = 'Machine' AND atk = def"  # 225 cards at v147.60
+  spot_check:
+    43218406: Gizmek Okami, the Dreaded Deluge Dragon
+    63633694: Gizmek Kaku, the Supreme Shining Sky Stag
+    71197066: Gizmek Orochi, the Serpentron Sky Slasher
+    90361289: Gizmek Uka, the Festive Fox of Fecundity
+    46809548: Gizmek Makami, the Ferocious Fanged Fortress
+    13224603: Gizmek Yata, the Gleaming Vanguard
+    59789370: Gizmek Arakami, the Hailbringer Hog
+    96399967: Gizmek Naganaki, the Sunrise Signaler
+    50901852: Gizmek Inaba, the Hopping Hare of Hakuto
+    37495766: Rescue-ACE Turbulence
+    81794107: R.B. Lambda Cannon
+    10509340: Ancient Gear Beast
+    79436874: R.B. VALCan Rocket
+    56727340: Superheavy Samurai Soulgaia Booster
+    5205146: Infinitrack Road Roller
+  note: >
+    The Gizmek archetype searches Machine monsters with the same ATK and DEF, so this query
+    helps build Gizmek combos.
+
+- id: extra-deck-soft-opt-negate
+  category: mixed
+  query: an extra deck monster with a soft opt negate
+  must:
+    75286621: Invoked Mechaba
+    23204029: Contrast HERO Chaos
+    33652635: Gladiator Beast Domitianus
+    21123811: Cosmic Blazar Dragon
+    10443958: Cyber Dragon Infinity
+    32617464: Tri-Gate Wizard
+  ok:
+    19652159: Light and Darkness Dragonlord
+    98502113: Dark Paladin
+    27346636: Gladiator Beast Heraklinos
+    2956282: Naturia Barkion
+  note: >
+    Soft OPT ("once per turn") applies per instance of the monster: if it uses its effect, leaves
+    the field and is summoned again, it can use the effect again. The "ok" cards have no
+    once-per-turn limit at all, so they can negate several times even as the same instance; that
+    still satisfies someone looking for negates reusable in the same turn.
+    Cosmic Blazar Dragon has no "once per turn" text, but its cost banishes it until the End Phase,
+    so it is effectively soft OPT: text matching can't find it, understanding can.
+    A plain "negate" means negating a card's activation or its effects. Summon negation is only
+    "ok" (rarely what players mean by plain "negate"); attack negation doesn't count unless the
+    query says "attack negate".
+  todo: >
+    Review the text-match candidates (Extra Deck + "negate" + "Once per turn", no
+    "You can only use"), sorted by kind of negate: data/eval-candidates/soft-opt-negate.csv.
+
+- id: self-summon-from-hand
+  category: effect
+  query: monsters that special summon themselves from the hand
+  # ~1,300 cards match; any of them is acceptable (export: data/eval-candidates/).
+  ok_sql: >-
+    kind = 'monster' AND (
+      description ~* 'Special Summon this card \(?from your hand'
+      OR description ~* 'Special Summon this card from your (GY|Graveyard)[^.;]*(or|and/or) (your )?hand'
+      OR (description ~* 'this card is in your hand' AND description ~* 'Special Summon this card'))
+  must:  # easiest self-summons with no niche drawback; proposed from the text, checked by the author 2026-10-30
+    11302671: "Adamancipator Analyzer"
+    32762201: "Ancient Gear Statue"
+    76416959: "Ancient Warriors - Loyal Guan Yun"
+    82821760: "B.E.S. Big Core MK-3"
+    84257883: "B.E.S. Blaster Cannon Core"
+    15941690: "Chronomaly Crystal Bones"
+    44635489: "Constellar Siat"
+    70095154: "Cyber Dragon"
+    66664203: "Cyber Dragon, the Luminous Mech Dragon"
+    82385847: "Dinowrestler Pankratops"
+    80831552: "Dinowrestler Valeonyx"
+    57996334: "Dododo Buster"
+    55349196: "Double-Headed Dino King Rex"
+    7409792: "Dynatherium"
+    22812068: "Earth Armor Ninja"
+    61737116: "Elder of the Six Samurai"
+    50304345: "Evil HERO Infernal Prodigy"
+    8814959: "Evilswarm Mandragora"
+    64104037: "Ghost Lancer, the Underworld Spearman"
+    45894482: "Gilasaurus"
+    76436988: "Gillagillancer"
+    65848811: "Heroic Challenger - Assault Halberd"
+    77901552: "Hieratic Dragon of Tefnuit"
+    55273560: "Incredible Ecclesia, the Virtuous"
+    8487449: "Jester Confit"
+    56410040: "Junk Forward"
+    6442944: "Kaiser Sea Snake"
+    93927067: "Kaiser Vorse Raider"
+    32909498: "Kashtira Fenrir"
+    94392192: "Kashtira Ogre"
+    68304193: "Kashtira Unicorn"
+    35595518: "Linkslayer"
+    8910971: "Lord Gaia the Fierce Knight"
+    97949165: "Lyrilusc - Turquoise Warbler"
+    42280216: "Oracle of the Sun"
+    36527535: "Performapal Revue Dancer"
+    98154550: "Primitive Butterfly"
+    58062306: "Rose Princess"
+    51555725: "Scrap Breaker"
+    14763299: "Solo the Melodious Songstress"
+    24514503: "Soulicer Crystal"
+    81275020: "Speedroid Terrortop"
+    59975920: "Super Quantum Red Layer"
+    1315120: "T.G. Striker"
+    66362965: "The Fiend Megacyber"
+    83566725: "The Phantom Knights of Doomed Soleret"
+    83629030: "Toon Cyber Dragon"
+    1826676: "Toy Knight"
+    15310033: "Unknown Synchron"
+    70975131: "Watch Cat"
+  note: >
+    Inherent summons count (Cyber Dragon: "you can Special Summon this card (from your hand)"):
+    not an activated effect, but players treat them as the card summoning itself. Ranking follows
+    how easy the summon is: easy conditions are "must" and should come first; harder ones are "ok".
+    "Easy" also means no drawback elsewhere on the card that makes it niche: Burning Abyss monsters
+    summon themselves with no Spell/Traps, but destroy themselves if you control a non-"Burning
+    Abyss" monster, so they are "ok". Same for rest-of-turn summon locks and material restrictions.
+
+- id: link2-arrows-bottom-left-right
+  category: exact
+  query: Link 2 with arrows pointing bottom-left and bottom-right
+  expected_sql: >-
+    link_rating = 2 AND (SELECT array_agg(m.marker ORDER BY m.marker) FROM card_link_markers m
+    WHERE m.card_id = search_cards.id) = ARRAY['Bottom-Left', 'Bottom-Right']
+  # 100 cards at v147.60; checked by the author 2026-10-30.
+  note: Needs a link-arrow filter in CardFilters (not there yet).
+
+- id: level1-tuners
+  category: exact
+  query: level 1 tuners
+  expected_sql: "level = 1 AND 'Tuner' = ANY(typeline)"
+  # 137 cards at v147.60; checked by the author 2026-10-30.
+
+- id: tcg-forbidden-spells
+  category: exact
+  query: spells that are forbidden in TCG
+  expected_sql: >-
+    kind = 'spell' AND EXISTS (SELECT 1 FROM card_banlist b
+    WHERE b.card_id = search_cards.id AND b.region = 'tcg' AND b.status = 'Forbidden')
+  # 23 cards at v147.60; checked by the author 2026-10-30. Follows each banlist via sync.
+
+- id: rank4-xyz-atk-2500-plus
+  category: exact
+  query: rank 4 xyz with 2500 atk or more
+  expected_sql: "rank = 4 AND atk >= 2500"
+  # 52 cards at v147.60; checked by the author 2026-10-30.
+  note: >
+    "2500 or more" means printed ATK. Cards with "?" ATK (e.g. the Rank 4 Zoodiacs) don't count,
+    even though their effects usually raise it.
