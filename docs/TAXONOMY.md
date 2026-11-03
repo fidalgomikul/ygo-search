@@ -72,7 +72,10 @@ when the card pays with itself: `self_discard` (Ash Blossom), `self_banish`, `se
 
 ### limit (printed and effective, decided 29 Oct 2026)
 `none` · `soft_once_per_turn` (45.9% print "Once per turn") · `hard_once_per_turn` (32.6%:
-"You can only use … once per turn") · `once_per_duel` (0.4%). Stored twice: `limit_printed` and
+"You can only use … once per turn") · `hard_once_per_turn_shared` (~290 cards: "You can only use
+1 of these effects … per turn": only one of the card's effects per turn, more restrictive than
+~2,320 cards' "each effect … once per turn"; added 3 Nov 2026, before any tagging) ·
+`once_per_duel` (0.4%). Stored twice: `limit_printed` and
 `limit_effective`. Cosmic Blazar Dragon: printed `none`, effective `soft_once_per_turn` (its cost
 banishes it until the End Phase).
 

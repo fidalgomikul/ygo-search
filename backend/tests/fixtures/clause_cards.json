@@ -1,0 +1,764 @@
+{
+  "source": "snapshot v147.60",
+  "data": [
+    {
+      "id": 14558127,
+      "name": "Ash Blossom & Joyous Spring",
+      "typeline": [
+        "Zombie",
+        "Tuner",
+        "Effect"
+      ],
+      "type": "Tuner Monster",
+      "humanReadableCardType": "Tuner Effect Monster",
+      "frameType": "effect",
+      "desc": "When a card or effect is activated that includes any of these effects (Quick Effect): You can discard this card; negate that effect.\r\n● Add a card from the Deck to the hand.\r\n● Special Summon from the Deck.\r\n● Send a card from the Deck to the GY.\r\nYou can only use this effect of \"Ash Blossom & Joyous Spring\" once per turn.",
+      "race": "Zombie",
+      "atk": 0,
+      "def": 1800,
+      "level": 3,
+      "attribute": "FIRE",
+      "ygoprodeck_url": "https://ygoprodeck.com/card/ash-blossom-joyous-spring-8554",
+      "card_sets": [
+        {
+          "set_name": "2022 Tin of the Pharaoh's Gods",
+          "set_code": "MP22-EN257",
+          "set_rarity": "Prismatic Secret Rare",
+          "set_rarity_code": "(PScR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "25th Anniversary Rarity Collection",
+          "set_code": "RA01-EN008",
+          "set_rarity": "Collector's Rare",
+          "set_rarity_code": "(CR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "25th Anniversary Rarity Collection",
+          "set_code": "RA01-EN008",
+          "set_rarity": "Platinum Secret Rare",
+          "set_rarity_code": "(PS)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "25th Anniversary Rarity Collection",
+          "set_code": "RA01-EN008",
+          "set_rarity": "Quarter Century Secret Rare",
+          "set_rarity_code": "",
+          "set_price": "0"
+        },
+        {
+          "set_name": "25th Anniversary Rarity Collection",
+          "set_code": "RA01-EN008",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "25th Anniversary Rarity Collection",
+          "set_code": "RA01-EN008",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "25th Anniversary Rarity Collection",
+          "set_code": "RA01-EN008",
+          "set_rarity": "Ultimate Rare",
+          "set_rarity_code": "(UtR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "25th Anniversary Rarity Collection",
+          "set_code": "RA01-EN008",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Duel Devastator",
+          "set_code": "DUDE-EN003",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)",
+          "set_price": "31.5"
+        },
+        {
+          "set_name": "Duel Power",
+          "set_code": "DUPO-EN077",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)",
+          "set_price": "29.3"
+        },
+        {
+          "set_name": "Legendary 5D&apos;s Decks",
+          "set_code": "L5DD-ENC09",
+          "set_rarity": "2",
+          "set_rarity_code": "",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Legendary 5D&apos;s Decks",
+          "set_code": "L5DD-ENY17",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Legendary Arc-V Decks",
+          "set_code": "LAVD-ENL06",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Legendary Arc-V Decks",
+          "set_code": "LAVD-ENO08",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Legendary Arc-V Decks",
+          "set_code": "LAVD-ENS08",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Legendary Collection Kaiba Mega Pack",
+          "set_code": "LCKC-EN080",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Legendary Modern Decks 2026",
+          "set_code": "L26D-ENM02",
+          "set_rarity": "3",
+          "set_rarity_code": "",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Maximum Crisis",
+          "set_code": "MACR-EN036",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Maximum Gold",
+          "set_code": "MAGO-EN011",
+          "set_rarity": "Premium Gold Rare",
+          "set_rarity_code": "(PG)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Quarter Century Stampede",
+          "set_code": "RA04-EN025",
+          "set_rarity": "Collector's Rare",
+          "set_rarity_code": "(CR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Quarter Century Stampede",
+          "set_code": "RA04-EN025",
+          "set_rarity": "Platinum Secret Rare",
+          "set_rarity_code": "(PS)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Quarter Century Stampede",
+          "set_code": "RA04-EN025",
+          "set_rarity": "Quarter Century Secret Rare",
+          "set_rarity_code": "",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Quarter Century Stampede",
+          "set_code": "RA04-EN025",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Quarter Century Stampede",
+          "set_code": "RA04-EN025",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Quarter Century Stampede",
+          "set_code": "RA04-EN025",
+          "set_rarity": "Ultimate Rare",
+          "set_rarity_code": "(UtR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Quarter Century Stampede",
+          "set_code": "RA04-EN025",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Rarity Collection 5",
+          "set_code": "RA05-EN091",
+          "set_rarity": "Starlight Rare",
+          "set_rarity_code": "(StR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Rarity Collection 5",
+          "set_code": "RA05-EN091",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Shadows in Valhalla",
+          "set_code": "SHVA-EN047",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Structure Deck: Beware of Traptrix",
+          "set_code": "SDBT-EN014",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Structure Deck: Blue-Eyes White Destiny",
+          "set_code": "SDWD-EN017",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Structure Deck: Legend of the Crystal Beasts",
+          "set_code": "SDCB-EN014",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Structure Deck: Soulburner",
+          "set_code": "SDSB-EN019",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Ultimate Tournament Pack 1",
+          "set_code": "UP01-EN003",
+          "set_rarity": "Ultimate Rare",
+          "set_rarity_code": "(UtR)",
+          "set_price": "0"
+        }
+      ],
+      "banlist_info": {
+        "ban_ocg": "Semi-Limited"
+      },
+      "card_images": [
+        {
+          "id": 14558127,
+          "image_url": "https://images.ygoprodeck.com/images/cards/14558127.jpg",
+          "image_url_small": "https://images.ygoprodeck.com/images/cards_small/14558127.jpg",
+          "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/14558127.jpg"
+        },
+        {
+          "id": 14558128,
+          "image_url": "https://images.ygoprodeck.com/images/cards/14558128.jpg",
+          "image_url_small": "https://images.ygoprodeck.com/images/cards_small/14558128.jpg",
+          "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/14558128.jpg"
+        }
+      ],
+      "card_prices": [
+        {
+          "cardmarket_price": "0.50",
+          "tcgplayer_price": "0.49",
+          "ebay_price": "11.95",
+          "amazon_price": "28.99",
+          "coolstuffinc_price": "4.99"
+        }
+      ],
+      "misc_info": [
+        {
+          "beta_name": "Ash Blossom",
+          "staple": "Yes",
+          "views": 26017057,
+          "viewsweek": 48743,
+          "upvotes": 214,
+          "downvotes": 69,
+          "formats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "treated_as": "Ash Blossom & Joyous Spring",
+          "tcg_date": "2017-05-04",
+          "ocg_date": "2017-01-14",
+          "konami_id": 12950,
+          "has_effect": 1,
+          "md_rarity": "Ultra Rare"
+        }
+      ]
+    },
+    {
+      "id": 84764038,
+      "name": "Scarm, Malebranche of the Burning Abyss",
+      "typeline": [
+        "Fiend",
+        "Effect"
+      ],
+      "type": "Effect Monster",
+      "humanReadableCardType": "Effect Monster",
+      "frameType": "effect",
+      "desc": "If you control a monster that is not a \"Burning Abyss\" monster, destroy this card. You can only use 1 of these effects of \"Scarm, Malebranche of the Burning Abyss\" per turn, and only once that turn.\n● If you control no Spell/Trap Cards: You can Special Summon this card from your hand.\n● During the End Phase, if this card is in the Graveyard because it was sent there this turn: You can add 1 Level 3 DARK Fiend-Type monster from your Deck to your hand, except \"Scarm, Malebranche of the Burning Abyss\".",
+      "race": "Fiend",
+      "atk": 800,
+      "def": 2000,
+      "level": 3,
+      "attribute": "DARK",
+      "archetype": "Burning Abyss",
+      "ygoprodeck_url": "https://ygoprodeck.com/card/scarm-malebranche-of-the-burning-abyss-7108",
+      "card_sets": [
+        {
+          "set_name": "Astral Pack Seven",
+          "set_code": "AP07-EN007",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Battles of Legend: Glorious Gallery",
+          "set_code": "BLGG-EN062",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Duelist Alliance",
+          "set_code": "DUEA-EN082",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Premium Gold: Infinite Gold",
+          "set_code": "PGL3-EN043",
+          "set_rarity": "Gold Rare",
+          "set_rarity_code": "(GUR)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Quarter Century Stampede",
+          "set_code": "RA04-EN233",
+          "set_rarity": "Platinum Secret Rare",
+          "set_rarity_code": "(PS)",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Quarter Century Stampede",
+          "set_code": "RA04-EN233",
+          "set_rarity": "Quarter Century Secret Rare",
+          "set_rarity_code": "",
+          "set_price": "0"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 84764038,
+          "image_url": "https://images.ygoprodeck.com/images/cards/84764038.jpg",
+          "image_url_small": "https://images.ygoprodeck.com/images/cards_small/84764038.jpg",
+          "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/84764038.jpg"
+        }
+      ],
+      "card_prices": [
+        {
+          "cardmarket_price": "0.13",
+          "tcgplayer_price": "0.20",
+          "ebay_price": "3.59",
+          "amazon_price": "2.06",
+          "coolstuffinc_price": "1.99"
+        }
+      ],
+      "misc_info": [
+        {
+          "views": 416345,
+          "viewsweek": 126,
+          "upvotes": 13,
+          "downvotes": 1,
+          "formats": [
+            "Duel Links",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "tcg_date": "2014-08-14",
+          "ocg_date": "2015-09-19",
+          "konami_id": 11317,
+          "has_effect": 1,
+          "md_rarity": "Super Rare"
+        }
+      ]
+    },
+    {
+      "id": 21123811,
+      "name": "Cosmic Blazar Dragon",
+      "typeline": [
+        "Dragon",
+        "Synchro",
+        "Effect"
+      ],
+      "type": "Synchro Monster",
+      "humanReadableCardType": "Synchro Effect Monster",
+      "frameType": "synchro",
+      "desc": "1 Tuner Synchro Monster + 2+ non-Tuner Synchro Monsters\r\nMust be Synchro Summoned. (Quick Effect): You can banish this card until the End Phase to activate 1 of these effects;\r\n● When your opponent activates a card or effect: Negate the activation, and if you do, destroy that card.\r\n● When your opponent would Summon a monster(s): Negate the Summon, and if you do, destroy that monster(s).\r\n● When an opponent's monster declares an attack: Negate the attack, then end the Battle Phase.",
+      "race": "Dragon",
+      "atk": 4000,
+      "def": 4000,
+      "level": 12,
+      "attribute": "WIND",
+      "ygoprodeck_url": "https://ygoprodeck.com/card/cosmic-blazar-dragon-8354",
+      "card_sets": [
+        {
+          "set_name": "25th Anniversary Tin: Dueling Mirrors",
+          "set_code": "MP24-EN029",
+          "set_rarity": "Quarter Century Secret Rare",
+          "set_rarity_code": "",
+          "set_price": "0"
+        },
+        {
+          "set_name": "Duelist Saga",
+          "set_code": "DUSA-EN034",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)",
+          "set_price": "4.59"
+        },
+        {
+          "set_name": "Legendary Duelists: Magical Hero",
+          "set_code": "LED6-EN029",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)",
+          "set_price": "0"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 21123811,
+          "image_url": "https://images.ygoprodeck.com/images/cards/21123811.jpg",
+          "image_url_small": "https://images.ygoprodeck.com/images/cards_small/21123811.jpg",
+          "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/21123811.jpg"
+        }
+      ],
+      "card_prices": [
+        {
+          "cardmarket_price": "1.12",
+          "tcgplayer_price": "0.79",
+          "ebay_price": "4.95",
+          "amazon_price": "0.25",
+          "coolstuffinc_price": "0.49"
+        }
+      ],
+      "misc_info": [
+        {
+          "beta_name": "Cosmic Blazer Dragon",
+          "views": 1015266,
+          "viewsweek": 1704,
+          "upvotes": 47,
+          "downvotes": 7,
+          "formats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "tcg_date": "2017-03-30",
+          "ocg_date": "2017-02-11",
+          "konami_id": 12998,
+          "has_effect": 1,
+          "md_rarity": "Ultra Rare"
+        }
+      ]
+    },
+    {
+      "id": 10443958,
+      "name": "Cyber Dragon Infinity",
+      "typeline": [
+        "Machine",
+        "Xyz",
+        "Effect"
+      ],
+      "type": "XYZ Monster",
+      "humanReadableCardType": "Xyz Effect Monster",
+      "frameType": "xyz",
+      "desc": "3 Level 6 LIGHT Machine monsters\r\nOnce per turn, you can also Xyz Summon \"Cyber Dragon Infinity\" by using \"Cyber Dragon Nova\" you control as material. (Transfer its materials to this card.) Gains 200 ATK for each material attached to it. Once per turn: You can target 1 face-up Attack Position monster on the field; attach it to this card as material. Once per turn, when a card or effect is activated (Quick Effect): You can detach 1 material from this card; negate the activation, and if you do, destroy it.",
+      "race": "Machine",
+      "atk": 2100,
+      "def": 1600,
+      "level": 6,
+      "attribute": "LIGHT",
+      "archetype": "Cyber Dragon",
+      "ygoprodeck_url": "https://ygoprodeck.com/card/cyber-dragon-infinity-904",
+      "card_sets": [
+        {
+          "set_name": "2016 Mega-Tin Mega Pack",
+          "set_code": "MP16-EN237",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)",
+          "set_price": "8.92"
+        },
+        {
+          "set_name": "Breakers of Shadow",
+          "set_code": "BOSH-EN094",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)",
+          "set_price": "19.94"
+        },
+        {
+          "set_name": "Duel Overload",
+          "set_code": "DUOV-EN059",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)",
+          "set_price": "7.54"
+        },
+        {
+          "set_name": "Legendary Dragon Decks",
+          "set_code": "LEDD-ENB31",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)",
+          "set_price": "8.7"
+        },
+        {
+          "set_name": "Maximum Gold",
+          "set_code": "MAGO-EN033",
+          "set_rarity": "Premium Gold Rare",
+          "set_rarity_code": "(PG)",
+          "set_price": "9.66"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 10443958,
+          "image_url": "https://images.ygoprodeck.com/images/cards/10443958.jpg",
+          "image_url_small": "https://images.ygoprodeck.com/images/cards_small/10443958.jpg",
+          "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/10443958.jpg"
+        },
+        {
+          "id": 10443957,
+          "image_url": "https://images.ygoprodeck.com/images/cards/10443957.jpg",
+          "image_url_small": "https://images.ygoprodeck.com/images/cards_small/10443957.jpg",
+          "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/10443957.jpg"
+        }
+      ],
+      "card_prices": [
+        {
+          "cardmarket_price": "0.15",
+          "tcgplayer_price": "0.19",
+          "ebay_price": "5.94",
+          "amazon_price": "6.31",
+          "coolstuffinc_price": "4.99"
+        }
+      ],
+      "misc_info": [
+        {
+          "views": 1650571,
+          "viewsweek": 1220,
+          "upvotes": 35,
+          "downvotes": 17,
+          "formats": [
+            "Duel Links",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "treated_as": "Cyber Dragon Infinity",
+          "tcg_date": "2016-01-14",
+          "ocg_date": "2015-02-14",
+          "konami_id": 11765,
+          "has_effect": 1,
+          "md_rarity": "Ultra Rare"
+        }
+      ]
+    },
+    {
+      "id": 40140448,
+      "name": "Ancient Warriors - Masterful Sun Mou",
+      "typeline": [
+        "Beast-Warrior",
+        "Effect"
+      ],
+      "type": "Effect Monster",
+      "humanReadableCardType": "Effect Monster",
+      "frameType": "effect",
+      "desc": "While you control another \"Ancient Warriors\" monster, your opponent's monsters cannot target this card for attacks. You can only use each of the following effects of \"Ancient Warriors - Masterful Sun Mou\" once per turn.\r\n● You can send 1 card from your hand or field to the GY; add 1 \"Ancient Warriors\" monster from your Deck to your hand, except \"Ancient Warriors - Masterful Sun Mou\".\r\n● If your other \"Ancient Warriors\" monster's effect is activated (except during the Damage Step): You can target 1 monster your opponent controls; return it to the hand.",
+      "race": "Beast-Warrior",
+      "atk": 1800,
+      "def": 1500,
+      "level": 4,
+      "attribute": "WATER",
+      "archetype": "Ancient Warriors",
+      "ygoprodeck_url": "https://ygoprodeck.com/card/ancient-warriors-masterful-sun-mou-10616",
+      "card_sets": [
+        {
+          "set_name": "Ignition Assault",
+          "set_code": "IGAS-EN008",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)",
+          "set_price": "0"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 40140448,
+          "image_url": "https://images.ygoprodeck.com/images/cards/40140448.jpg",
+          "image_url_small": "https://images.ygoprodeck.com/images/cards_small/40140448.jpg",
+          "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/40140448.jpg"
+        }
+      ],
+      "card_prices": [
+        {
+          "cardmarket_price": "3.53",
+          "tcgplayer_price": "1.36",
+          "ebay_price": "4.25",
+          "amazon_price": "6.21",
+          "coolstuffinc_price": "2.99"
+        }
+      ],
+      "misc_info": [
+        {
+          "beta_name": "Senka Intermediary - Sun Mou",
+          "views": 117750,
+          "viewsweek": 21,
+          "upvotes": 6,
+          "downvotes": 0,
+          "formats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "beta_id": 101011008,
+          "tcg_date": "2020-01-30",
+          "ocg_date": "2019-10-12",
+          "konami_id": 14817,
+          "has_effect": 1,
+          "md_rarity": "Super Rare"
+        }
+      ]
+    },
+    {
+      "id": 86164529,
+      "name": "Aqua Dragon",
+      "typeline": [
+        "Sea Serpent",
+        "Fusion"
+      ],
+      "type": "Fusion Monster",
+      "humanReadableCardType": "Fusion Monster",
+      "frameType": "fusion",
+      "desc": "\"Fairy Dragon\" + \"Amazon of the Seas\" + \"Zone Eater\"",
+      "race": "Sea Serpent",
+      "atk": 2250,
+      "def": 1900,
+      "level": 6,
+      "attribute": "WATER",
+      "ygoprodeck_url": "https://ygoprodeck.com/card/aqua-dragon-7216",
+      "card_sets": [
+        {
+          "set_name": "McDonald's Promotional Cards 2",
+          "set_code": "MDP2-EN013",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)",
+          "set_price": "3.99"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 86164529,
+          "image_url": "https://images.ygoprodeck.com/images/cards/86164529.jpg",
+          "image_url_small": "https://images.ygoprodeck.com/images/cards_small/86164529.jpg",
+          "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/86164529.jpg"
+        }
+      ],
+      "card_prices": [
+        {
+          "cardmarket_price": "12.63",
+          "tcgplayer_price": "1.50",
+          "ebay_price": "2.74",
+          "amazon_price": "4.99",
+          "coolstuffinc_price": "3.99"
+        }
+      ],
+      "misc_info": [
+        {
+          "views": 36019,
+          "viewsweek": 84,
+          "upvotes": 9,
+          "downvotes": 2,
+          "formats": [
+            "OCG GOAT",
+            "Duel Links",
+            "Common Charity",
+            "Edison",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "tcg_date": "2006-12-22",
+          "ocg_date": "1999-08-26",
+          "konami_id": 4448,
+          "has_effect": 0,
+          "md_rarity": "Common"
+        }
+      ]
+    },
+    {
+      "id": 72978038,
+      "name": "\"Raise Moon\" the City that Never Sleeps",
+      "type": "Spell Card",
+      "humanReadableCardType": "Continuous Spell",
+      "frameType": "spell",
+      "desc": "The first time each Level 7 \"Raise Moon\" monster you control would be destroyed by card effect each turn, it is not destroyed. Once per turn, during the End Phase: Shuffle all \"Raise Moon\" cards in your GY and banishment into the Deck. Once per turn: You can activate 1 of these effects;\r\n● Place 1 card from your hand on the top or bottom of the Deck, then draw 1 card.\r\n● If you control a Spellcaster \"Raise Moon\" Xyz Monster: You can draw 1 card.",
+      "race": "Continuous",
+      "archetype": "Raise Moon",
+      "ygoprodeck_url": "https://ygoprodeck.com/card/raise-moon-the-city-that-never-sleeps-15888",
+      "card_images": [
+        {
+          "id": 72978038,
+          "image_url": "https://images.ygoprodeck.com/images/cards/72978038.jpg",
+          "image_url_small": "https://images.ygoprodeck.com/images/cards_small/72978038.jpg",
+          "image_url_cropped": "https://images.ygoprodeck.com/images/cards_cropped/72978038.jpg"
+        }
+      ],
+      "card_prices": [
+        {
+          "cardmarket_price": "0.00",
+          "tcgplayer_price": "0.00",
+          "ebay_price": "0.00",
+          "amazon_price": "0.00",
+          "coolstuffinc_price": "0.00"
+        }
+      ],
+      "misc_info": [
+        {
+          "views": 18164,
+          "viewsweek": 759,
+          "upvotes": 0,
+          "downvotes": 0,
+          "formats": [
+            "OCG"
+          ],
+          "beta_id": 100458025,
+          "ocg_date": "2026-09-05",
+          "konami_id": 23552,
+          "has_effect": 1
+        }
+      ]
+    }
+  ]
+}
