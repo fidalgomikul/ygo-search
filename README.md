@@ -1,5 +1,7 @@
 # YGO Contextual Card Search
 
+![Status](https://img.shields.io/badge/status-work%20in%20progress-yellow)
+
 Search Yu-Gi-Oh! cards by what they *do*, in plain language, instead of by exact keywords.
 
 Card data and images come from the [YGOPRODeck API](https://ygoprodeck.com/api-guide/), stored locally.
